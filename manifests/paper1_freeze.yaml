@@ -1,0 +1,92 @@
+schema_version: 1
+paper_id: paper1_cisp_bmei
+repository: co2-rashomon-research
+status:
+  experiments: frozen
+  cross_station_replication: substantial
+  strict_qc_sensitivity: robust_to_strict_qc
+
+software:
+  python: 3.12.2
+  tree_praxis: 0.0.30
+  architecture: macos_arm64
+
+model:
+  max_depth: 3
+  lambda_reg: 0.01
+  epsilon:
+    - 0.01
+    - 0.03
+  random_seed: 42
+  primary_weighting: empirical_function
+
+data_rules:
+  daily_min_valid_hours: 18
+  interpolation: none
+  split: chronological_60_20_20
+  purge_days: 30
+  target: next_day_co2_increase
+  binarization: training_only
+
+datasets:
+  mhd_15m:
+    station: MHD
+    height_m: 15
+    qc_flags:
+      - O
+    source_file_sha256: 531dbf747eedd9387d1c313fbfd053a3ea34f739270a6ea6c2786b490a83687e
+    processed_data_sha256: a487237ef5cdae95e4434e9f5492e04357432d1e039f2ee8e52d1e68ef352932
+    epsilon_003_eligible_trees: 9542
+    epsilon_003_extracted_trees: 9542
+    extraction_complete: true
+  mhd_24m:
+    station: MHD
+    height_m: 24
+    qc_flags:
+      - O
+    daily_file_sha256: c301f0eb2620823d64a0b46a95cd5c9e6e687ab7d85d69cbb50faa4d9e24988e
+    processed_data_sha256: e912985fe3084d2fd4f1777a847a4021b664a1370ec9807761225c1f59f160fe
+    epsilon_003_eligible_trees: 5978
+    epsilon_003_extracted_trees: 5978
+    extraction_complete: true
+  pallas_primary:
+    station: PAL
+    height_m: 12
+    qc_flags:
+      - R
+      - U
+      - O
+    product_pid: 11676/nSJuOm-W-aIt79zzQc0MfzkA
+    object_url: https://meta.icos-cp.eu/objects/nSJuOm-W-aIt79zzQc0MfzkA
+    source_netcdf_sha256: 9d226e3a6f96f9a22defdcf341cd0c7f3900fbd2bb90369daaf92bc0a35cd9b8
+    processed_data_sha256: 6a82f7da7f4effbadb3720162fabba926569d40ef0a978421e4b8a740d32b72a
+    epsilon_003_eligible_trees: 13839
+    epsilon_003_extracted_trees: 10000
+    extraction_complete: false
+    extraction_semantics: deterministic_distributed_indices
+  pallas_strict_qc:
+    station: PAL
+    height_m: 12
+    qc_flags:
+      - R
+      - O
+    product_pid: 11676/nSJuOm-W-aIt79zzQc0MfzkA
+    object_url: https://meta.icos-cp.eu/objects/nSJuOm-W-aIt79zzQc0MfzkA
+    source_netcdf_sha256: 9d226e3a6f96f9a22defdcf341cd0c7f3900fbd2bb90369daaf92bc0a35cd9b8
+    processed_data_sha256: f951aa8c9c452751c95fefea7bca3a8c1feb95045b38b78916aa4ff634e02bb8
+    epsilon_003_eligible_trees: 10081
+    epsilon_003_extracted_trees: 10000
+    extraction_complete: false
+    extraction_semantics: deterministic_distributed_indices
+
+local_detailed_freeze_manifests:
+  note: Detailed manifests are retained locally under ignored outputs and are not redistributed.
+  mhd_manifest_sha256: d8ee5b0147e6bc2773d1bb187ff549febc1d5fc4ee9d2b52cd40294848aadde0
+  pallas_primary_manifest_sha256: 1ec3dce8d574da9d68ceeaf332aac026453781ee3ce89be6e2d940ab875d25ad
+  pallas_strict_qc_manifest_sha256: e847073a618c0252f10f545aca3a8c5fc2c9fb282cdb794abcbafa27cc5e21ca
+
+redistribution:
+  raw_data_tracked: false
+  processed_data_tracked: false
+  generated_outputs_tracked: false
+  virtual_environment_tracked: false

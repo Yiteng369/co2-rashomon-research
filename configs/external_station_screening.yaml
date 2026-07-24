@@ -1,0 +1,50 @@
+output_dir: ../outputs/external_station
+minimum_valid_hours: 18
+minimum_split_samples: 100
+good_flags: [R, U, O]
+random_seed: 42
+purge_gap_days: 30
+train_fraction: 0.60
+validation_fraction: 0.20
+test_fraction: 0.20
+binarization_quantiles: [0.2, 0.4, 0.6, 0.8]
+random_forest_trees: 300
+baseline_tree_depth: 3
+
+official_collection:
+  version: "2026.2"
+  object_url: https://meta.icos-cp.eu/collections/HmJ5ecEGbPVRAlg9L0-p8raL
+  obspack_name: obspack_co2_466_ICOSFT2026.2_20260410
+  calibration_scale: WMO CO2 X2019
+
+candidates:
+  - station_code: CBW
+    station_name: Cabauw
+    height_m: 127
+    netcdf_path: ../data/raw/external_station/CBW_127m/co2_cbw_tower-insitu_445_allvalid-127magl.nc
+    netcdf_sha256: 3c65c7bf6887b1f010192500d8e05b38c534c625f1309a203edeab9ddaf46555
+    product_pid: 11676/PGXHv2iHsfAQGSUA2OBbOMU0
+    object_url: https://meta.icos-cp.eu/objects/PGXHv2iHsfAQGSUA2OBbOMU0
+    product_period_start: "2000-03-08"
+    product_period_end: "2026-04-08"
+    current_object_verified: true
+  - station_code: PAL
+    station_name: Pallas
+    height_m: 12
+    netcdf_path: ../data/raw/external_station/PAL_12m/co2_pal_surface-insitu_30_allvalid.nc
+    netcdf_sha256: 9d226e3a6f96f9a22defdcf341cd0c7f3900fbd2bb90369daaf92bc0a35cd9b8
+    product_pid: 11676/nSJuOm-W-aIt79zzQc0MfzkA
+    object_url: https://meta.icos-cp.eu/objects/nSJuOm-W-aIt79zzQc0MfzkA
+    product_period_start: "1998-07-01"
+    product_period_end: "2026-04-08"
+    current_object_verified: true
+  - station_code: ZSF
+    station_name: Zugspitze
+    height_m: 3
+    netcdf_path: ../data/raw/external_station/ZSF_3m/co2_zsf_surface-insitu_25_allvalid.nc
+    netcdf_sha256: 8abeb06d414bacf4de50d22cb31200e7e47a5b6e5860dcef2632d94f3c29b5e3
+    product_pid: 11676/ir6wbUFLrPTeUNIssxIA5-R6
+    object_url: https://meta.icos-cp.eu/objects/ir6wbUFLrPTeUNIssxIA5-R6
+    product_period_start: "2002-01-01"
+    product_period_end: "2026-04-08"
+    current_object_verified: true

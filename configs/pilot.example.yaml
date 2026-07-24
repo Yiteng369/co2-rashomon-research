@@ -1,0 +1,58 @@
+project:
+  name: co2-rashomon-pilot
+  random_seed: 42
+  output_dir: ../results/pilot
+
+data:
+  # Paths are resolved relative to this configuration file.
+  path: ../data/raw/pilot_station.csv
+  frequency: daily  # daily or hourly
+  timestamp_column: timestamp
+  co2_column: co2
+  station_column: station_id
+  station_id: PILOT
+  is_imputed_column: is_imputed
+  valid_hours_column: valid_hours
+  coverage_ratio_column: null
+  intake_height_column: null
+  quality_column: null
+  accepted_quality_values: []
+  min_valid_hours: 18
+  interpolation_method: forward  # none or forward; forward is causal
+  max_interpolation_gap_days: 7
+
+features:
+  lags: [0, 1, 2, 6, 13, 29]
+  change_lags: [1, 3, 7, 14]
+  rolling_windows: [3, 7, 14, 30]
+  slope_windows: [7, 30]
+  include_calendar: true
+  include_quality: true
+
+target:
+  method: zero  # zero or training_median
+
+split:
+  train_fraction: 0.60
+  validation_fraction: 0.20
+  test_fraction: 0.20
+  purge_gap_days: 30
+
+binarization:
+  method: quantile
+  quantiles: [0.2, 0.4, 0.6, 0.8]
+
+baselines:
+  random_forest_trees: 300
+
+praxis:
+  enabled: true
+  depth: 3
+  lambda_reg: 0.01
+  epsilon: 0.03
+  lookahead_k: 1
+  key_mode: hash
+  max_evaluated_trees: 20000
+
+analysis:
+  instability_threshold: 0.50

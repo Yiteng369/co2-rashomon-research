@@ -1,0 +1,12 @@
+source_path: ../data/raw/ICOS_ATC_OBSPACK-Europe-L2-2025_MHD_24.0_CTS_CO2.txt
+daily_output_path: ../data/processed/MHD_24m_daily_sensitivity.csv
+output_dir: ../outputs/mhd_24m
+station_code: MHD
+candidate_heights: [15.0, 24.0]
+selected_height: 24.0
+accepted_flag: O
+missing_sentinels: [-999.99]
+minimum_valid_hours: 18
+timezone: UTC
+random_seed: 42
+purge_gap_days: 30

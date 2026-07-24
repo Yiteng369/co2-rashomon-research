@@ -1,0 +1,59 @@
+project:
+  name: mhd-co2-praxis-depth3-formal-full
+  random_seed: 42
+  output_dir: ../outputs/praxis_formal_full
+
+data:
+  path: ../data/processed/MHD_daily_pilot.csv
+  frequency: daily
+  timestamp_column: date
+  co2_column: co2
+  station_column: station_code
+  station_id: MHD
+  is_imputed_column: is_imputed
+  valid_hours_column: valid_hours
+  coverage_ratio_column: coverage_ratio
+  intake_height_column: source_height
+  expected_intake_height: 15
+  quality_column: null
+  accepted_quality_values: []
+  min_valid_hours: 18
+  interpolation_method: none
+  max_interpolation_gap_days: 0
+
+features:
+  lags: [0, 1, 2, 6, 13, 29]
+  change_lags: [1, 3, 7, 14]
+  rolling_windows: [3, 7, 14, 30]
+  slope_windows: [7, 30]
+  include_calendar: true
+  include_quality: true
+
+target:
+  method: zero
+
+split:
+  train_fraction: 0.60
+  validation_fraction: 0.20
+  test_fraction: 0.20
+  purge_gap_days: 30
+
+binarization:
+  method: quantile
+  quantiles: [0.2, 0.4, 0.6, 0.8]
+
+baselines:
+  random_forest_trees: 300
+
+praxis:
+  enabled: true
+  depth: 3
+  lambda_reg: 0.01
+  epsilon: 0.03
+  lookahead_k: 1
+  key_mode: hash
+  max_extracted_trees: 10000
+
+analysis:
+  run_mode: formal_full
+  instability_threshold: 0.50

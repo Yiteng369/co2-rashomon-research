@@ -1,0 +1,10 @@
+external_screening_config: external_station_screening.yaml
+primary_daily: ../data/processed/PAL_12m_daily_replication.csv
+strict_daily: ../data/processed/PAL_12m_daily_strict_qc.csv
+output_dir: ../outputs/pallas_strict_qc
+station_code: PAL
+height_m: 12
+minimum_valid_hours: 18
+accepted_flags: [R, O]
+excluded_flag: U
+random_seed: 42

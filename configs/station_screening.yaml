@@ -1,0 +1,34 @@
+output_dir: ../outputs
+
+# Explicit mappings recorded after inspecting the supplied ICOS/ObsPack files.
+# These are hourly source files, not the expected daily CSV products.
+stations:
+  - path: ../data/raw/ICOS_ATC_OBSPACK-Europe-L2-2025_CRP_14.0_CTS_CO2.txt
+    format: icos_obspack_semicolon
+    station_code_column: Site
+    timestamp_components: [Year, Month, Day, Hour, Minute]
+    co2_column: co2
+    quality_column: Flag
+    accepted_quality_values: [O]
+    intake_height_column: SamplingHeight
+    missing_sentinels: [-999.99]
+
+  - path: ../data/raw/ICOS_ATC_OBSPACK-Europe-L2-2025_MHD_24.0_CTS_CO2.txt
+    format: icos_obspack_semicolon
+    station_code_column: Site
+    timestamp_components: [Year, Month, Day, Hour, Minute]
+    co2_column: co2
+    quality_column: Flag
+    accepted_quality_values: [O]
+    intake_height_column: SamplingHeight
+    missing_sentinels: [-999.99]
+
+  - path: ../data/raw/ICOS_ATC_OBSPACK-Europe-L2-2025_MLH_5.0_CTS_CO2.txt
+    format: icos_obspack_semicolon
+    station_code_column: Site
+    timestamp_components: [Year, Month, Day, Hour, Minute]
+    co2_column: co2
+    quality_column: Flag
+    accepted_quality_values: [O]
+    intake_height_column: SamplingHeight
+    missing_sentinels: [-999.99]

@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "co2-rashomon-pilot"
+version = "0.1.0"
+description = "Reproducible pilot for predictive multiplicity in daily atmospheric CO2 change forecasting."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "matplotlib>=3.8,<4",
+  "netCDF4>=1.7,<2",
+  "numpy>=1.26,<3",
+  "pandas>=2.1,<3",
+  "PyYAML>=6,<7",
+  "scikit-learn>=1.4,<2",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=7.4,<9",
+  "pytest-cov>=4.1,<7",
+]
+praxis = [
+  "tree-praxis==0.0.30",
+]
+
+[project.scripts]
+co2-rashomon = "co2_rashomon.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+addopts = "-ra"
+testpaths = ["tests"]

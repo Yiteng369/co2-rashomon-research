@@ -1,0 +1,24 @@
+output_dir: ../outputs/second_station
+product_metadata_jsonl: ../../../2026-07-17/files-mentioned-by-the-user-we/easmf_co2_project/data/metadata/raw_metadata/icos_obspack_stress_object_metadata.jsonl
+minimum_valid_hours: 18
+minimum_split_samples_for_praxis: 100
+accepted_product_good_flags: [R, U, O]
+missing_sentinels: [-999.99]
+random_seed: 42
+purge_gap_days: 30
+
+candidates:
+  - station_code: CRP
+    station_name: Carnsore Point
+    height_m: 14
+    source_path: ../data/raw/ICOS_ATC_OBSPACK-Europe-L2-2025_CRP_14.0_CTS_CO2.txt
+    product_filename: ICOS_ATC_OBSPACK-Europe-L2-2025_CRP_14.0_CTS_CO2.zip
+    product_pid: 11676/qtCT02TLmy1B7K2r_RBfvDhu
+    object_url: https://meta.icos-cp.eu/objects/qtCT02TLmy1B7K2r_RBfvDhu
+  - station_code: MLH
+    station_name: Malin Head
+    height_m: 5
+    source_path: ../data/raw/ICOS_ATC_OBSPACK-Europe-L2-2025_MLH_5.0_CTS_CO2.txt
+    product_filename: ICOS_ATC_OBSPACK-Europe-L2-2025_MLH_5.0_CTS_CO2.zip
+    product_pid: 11676/hhd2jSdU9CuK5-AA7fjPGKyA
+    object_url: https://meta.icos-cp.eu/objects/hhd2jSdU9CuK5-AA7fjPGKyA
