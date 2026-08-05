@@ -1,0 +1,9 @@
+{
+  "artifact_role": "strict_qc_read_only_reuse_of_accepted_pal_primary_source",
+  "paper1_absent_original_status": "not present in this checkout and therefore not verified",
+  "schema_version": 1,
+  "source_path": "work/paper2_temporal/pallas_replication/source/co2_pal_surface-insitu_30_allvalid.nc",
+  "source_pid": "11676/nSJuOm-W-aIt79zzQc0MfzkA",
+  "source_sha256": "9d226e3a6f96f9a22defdcf341cd0c7f3900fbd2bb90369daaf92bc0a35cd9b8",
+  "strict_retained_daily_sha256": "f951aa8c9c452751c95fefea7bca3a8c1feb95045b38b78916aa4ff634e02bb8"
+}

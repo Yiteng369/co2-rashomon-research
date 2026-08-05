@@ -1,0 +1,153 @@
+{
+  "artifacts": [
+    {
+      "bytes": 552,
+      "path": "outputs/paper2_temporal/pallas_strict_qc/conditions/all_available_history/baseline_results.csv",
+      "sha256": "fff1c9be6114ba46cfe441ac19eb411c4eb95d30663ef618e28aa7ea2227fe86"
+    },
+    {
+      "bytes": 6112,
+      "path": "outputs/paper2_temporal/pallas_strict_qc/conditions/all_available_history/baseline_test_predictions.csv",
+      "sha256": "59bc94149679ac4dc6ed41f0b2f6e1fc0de04080be0a973eec27620a91d1b468"
+    },
+    {
+      "bytes": 20115,
+      "path": "outputs/paper2_temporal/pallas_strict_qc/conditions/all_available_history/binarization_manifest.json",
+      "sha256": "29771a273f2f5e8d24b02cb61a586ce133f89d73b26f9fd88f04ab9d47cacb16"
+    },
+    {
+      "bytes": 10819,
+      "path": "outputs/paper2_temporal/pallas_strict_qc/conditions/all_available_history/binary_feature_audit.csv",
+      "sha256": "a8d6ea39c07b5e756c8555beb7574ca45322be5598614a6280849f191f484636"
+    },
+    {
+      "bytes": 1377,
+      "path": "outputs/paper2_temporal/pallas_strict_qc/conditions/all_available_history/binary_feature_audit.json",
+      "sha256": "574e3b8462dc057251aa16c06be144bff553db095b6c4961dfbfb1bc2902fa1e"
+    },
+    {
+      "bytes": 70582,
+      "path": "outputs/paper2_temporal/pallas_strict_qc/conditions/all_available_history/binary_test.csv",
+      "sha256": "b6ec06c371929115ff7c2d4345b0f61a084e501a9fefd91a82163b4f1e999e7a"
+    },
+    {
+      "bytes": 1046532,
+      "path": "outputs/paper2_temporal/pallas_strict_qc/conditions/all_available_history/binary_train.csv",
+      "sha256": "4e9cfa1b6ae38d5afa936bc7a17a9a61139237fdb6303b8896a60556c83c460d"
+    },
+    {
+      "bytes": 88912,
+      "path": "outputs/paper2_temporal/pallas_strict_qc/conditions/all_available_history/binary_validation.csv",
+      "sha256": "bffe6aeac9d2d89a6b8ecd1deda4ee32a6fb2ecc76b3611c9870ccce910b2aed"
+    },
+    {
+      "bytes": 3998,
+      "path": "outputs/paper2_temporal/pallas_strict_qc/conditions/all_available_history/boundary_semantics.json",
+      "sha256": "e7f6e9adb3129ed5e4897ff109ac388d4b1f30582fea9a9404e23c9adaa5f769"
+    },
+    {
+      "bytes": 4328,
+      "path": "outputs/paper2_temporal/pallas_strict_qc/conditions/all_available_history/condition_preparation.json",
+      "sha256": "329d47e505925129ffcbe206345222ede1be29f643962ae01041848616f279bf"
+    },
+    {
+      "bytes": 26872,
+      "path": "outputs/paper2_temporal/pallas_strict_qc/conditions/all_available_history/condition_run_summary.json",
+      "sha256": "8f00f2c675c93a24ce413a2ff0cbc4590be0593921302e63a077ed1da91d2dd4"
+    },
+    {
+      "bytes": 15655,
+      "path": "outputs/paper2_temporal/pallas_strict_qc/conditions/all_available_history/correctness_validation.json",
+      "sha256": "08762092a8bd4e5fc97a0bf73705c67e2b470cb5ca1e469af2236eda05d4829f"
+    },
+    {
+      "bytes": 1446323,
+      "path": "outputs/paper2_temporal/pallas_strict_qc/conditions/all_available_history/empirical_function_hash_manifest.csv",
+      "sha256": "77bb906f3a51a025590f46fe4c87c6e6181c6fe17da3756ce5472d70693060d1"
+    },
+    {
+      "bytes": 3313780,
+      "path": "outputs/paper2_temporal/pallas_strict_qc/conditions/all_available_history/extracted_model_summary.csv",
+      "sha256": "1158b3439815f76770f311419b3ab591eb58920a04537ec1dc098a64ade7ca48"
+    },
+    {
+      "bytes": 983,
+      "path": "outputs/paper2_temporal/pallas_strict_qc/conditions/all_available_history/extraction_semantics.json",
+      "sha256": "8eaa753fe86e2fe33d2f67de4b06111d2e5978d9587a6638ef0f583f4dfe2d0e"
+    },
+    {
+      "bytes": 2351,
+      "path": "outputs/paper2_temporal/pallas_strict_qc/conditions/all_available_history/feature_family_summary.csv",
+      "sha256": "12168e38b96860e9f7b81ebd674daf95bd3565e054b2ac37b07b7e7b935807f1"
+    },
+    {
+      "bytes": 18766,
+      "path": "outputs/paper2_temporal/pallas_strict_qc/conditions/all_available_history/feature_use_function_weighted.csv",
+      "sha256": "17be7d67f6c5149ed4b96d6d2959e40dd055d8f08e55b9e28f69ccc4af236aa6"
+    },
+    {
+      "bytes": 366,
+      "path": "outputs/paper2_temporal/pallas_strict_qc/conditions/all_available_history/feature_use_summary.json",
+      "sha256": "c1fa9ef46287e77713a1622af04cae32bdb0ea2e5ccdca7fca94edf593abd1e3"
+    },
+    {
+      "bytes": 14525,
+      "path": "outputs/paper2_temporal/pallas_strict_qc/conditions/all_available_history/feature_use_tree_weighted.csv",
+      "sha256": "7a5c64a5bcc9ad3db3b86c775b163c575dba72ad56f7db77b12a736cbaa0a461"
+    },
+    {
+      "bytes": 165917,
+      "path": "outputs/paper2_temporal/pallas_strict_qc/conditions/all_available_history/features_test.csv",
+      "sha256": "d8b670df6f2a34b379917cfc370e71e8def6a1c08419791c88ec38c44628e973"
+    },
+    {
+      "bytes": 2553407,
+      "path": "outputs/paper2_temporal/pallas_strict_qc/conditions/all_available_history/features_train.csv",
+      "sha256": "69664e525e4a1d7b3888d335cbae1960ecfce7a52ff1074281ae91fcfa1cdebe"
+    },
+    {
+      "bytes": 210066,
+      "path": "outputs/paper2_temporal/pallas_strict_qc/conditions/all_available_history/features_validation.csv",
+      "sha256": "922992935d3417ca6287afb2646353d274cdbf1b8c2dff4f5fab2788d759a29b"
+    },
+    {
+      "bytes": 516031,
+      "path": "outputs/paper2_temporal/pallas_strict_qc/conditions/all_available_history/functional_equivalence_groups.csv",
+      "sha256": "c7bc72aea8f74d35ce22f7a95fa178464d3379ce74ba202b1fc4e0b7c4e4df49"
+    },
+    {
+      "bytes": 549,
+      "path": "outputs/paper2_temporal/pallas_strict_qc/conditions/all_available_history/praxis_vote_performance.csv",
+      "sha256": "1fec0fa4eb1fee0955ce3402801501339deeb01ff0350ee270ef121cf408dadc"
+    },
+    {
+      "bytes": 295432,
+      "path": "outputs/paper2_temporal/pallas_strict_qc/conditions/all_available_history/prediction_matrices.npz",
+      "sha256": "ba8ba52f28577fcdcb32ad509a43ce5559f1d85e4f4dd3f864bbf58ba9d6cf0a"
+    },
+    {
+      "bytes": 894,
+      "path": "outputs/paper2_temporal/pallas_strict_qc/conditions/all_available_history/runtime_and_memory.json",
+      "sha256": "bfaa7cbfb1a0269d0635d4473b00c4c4a96ac8ea0509e1adcbc8ea11b1117b1e"
+    },
+    {
+      "bytes": 31467,
+      "path": "outputs/paper2_temporal/pallas_strict_qc/conditions/all_available_history/test_point_instability_function_weighted.csv",
+      "sha256": "0a899bf8719b0f084e2e4e4736f90d44ba28c25e30701577fba7c35baea34fa2"
+    },
+    {
+      "bytes": 23511,
+      "path": "outputs/paper2_temporal/pallas_strict_qc/conditions/all_available_history/test_point_instability_tree_weighted.csv",
+      "sha256": "65c8c3335a63b66b1a326dc04aac911773b0c7c1158d9880346290f60fdd7d2a"
+    },
+    {
+      "bytes": 106584,
+      "path": "outputs/paper2_temporal/pallas_strict_qc/conditions/all_available_history/training_dates_and_labels.csv",
+      "sha256": "cc2391db552a20312ba5503064f59430918d0ef7a243d82d20e6422b91212874"
+    }
+  ],
+  "condition": "all_available_history",
+  "schema_version": 1,
+  "status": "verified",
+  "strict_qc": true
+}
