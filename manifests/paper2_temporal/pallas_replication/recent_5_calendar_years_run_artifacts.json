@@ -1,0 +1,152 @@
+{
+  "artifacts": [
+    {
+      "bytes": 571,
+      "path": "outputs/paper2_temporal/pallas_replication/conditions/recent_5_calendar_years/baseline_results.csv",
+      "sha256": "f9c7da9fb50634766352b0d2e38c323c88ca324d2db10c1271f8b8f5ce4e2cf8"
+    },
+    {
+      "bytes": 7750,
+      "path": "outputs/paper2_temporal/pallas_replication/conditions/recent_5_calendar_years/baseline_test_predictions.csv",
+      "sha256": "4362533b3d878a11c584e745ef131761e2a92620e7a9735ad7e63989385242a1"
+    },
+    {
+      "bytes": 20108,
+      "path": "outputs/paper2_temporal/pallas_replication/conditions/recent_5_calendar_years/binarization_manifest.json",
+      "sha256": "16c53a0cd2022809b2c7bcef3c411af4cc27e07aa3e06234856c173fc0a53df6"
+    },
+    {
+      "bytes": 12147,
+      "path": "outputs/paper2_temporal/pallas_replication/conditions/recent_5_calendar_years/binary_feature_audit.csv",
+      "sha256": "e309449aaa43704a0ddec4b1c7b2fa86e895c59eafbbcd69dd530be71a06723e"
+    },
+    {
+      "bytes": 1407,
+      "path": "outputs/paper2_temporal/pallas_replication/conditions/recent_5_calendar_years/binary_feature_audit.json",
+      "sha256": "dbcb930a37a687a568d7ca08f029cc06c5665e0b4687019e01587a7cf197c898"
+    },
+    {
+      "bytes": 88904,
+      "path": "outputs/paper2_temporal/pallas_replication/conditions/recent_5_calendar_years/binary_test.csv",
+      "sha256": "10a1cf8680caeadc935948a0bf846b42f4f6c0248ed04657af5b33d4ee581fcf"
+    },
+    {
+      "bytes": 302519,
+      "path": "outputs/paper2_temporal/pallas_replication/conditions/recent_5_calendar_years/binary_train.csv",
+      "sha256": "30f48135b4353f04629b8bfb191caa1bb54adf50408180daf9e16ae8001a9f91"
+    },
+    {
+      "bytes": 88904,
+      "path": "outputs/paper2_temporal/pallas_replication/conditions/recent_5_calendar_years/binary_validation.csv",
+      "sha256": "3ee1a2dcaf3143100d83189e14fa9cd839f973795c84143ab55f89e126e184db"
+    },
+    {
+      "bytes": 1716,
+      "path": "outputs/paper2_temporal/pallas_replication/conditions/recent_5_calendar_years/boundary_semantics.json",
+      "sha256": "0a22961fd53981067513ce69d84d3e2ec63975503bcb254e4f584175ab376b11"
+    },
+    {
+      "bytes": 3911,
+      "path": "outputs/paper2_temporal/pallas_replication/conditions/recent_5_calendar_years/condition_preparation.json",
+      "sha256": "7b8ed9cc1e9282a0b88ddf1a780e11b6fd9a61746351ae71d37f911bbab5db9f"
+    },
+    {
+      "bytes": 26399,
+      "path": "outputs/paper2_temporal/pallas_replication/conditions/recent_5_calendar_years/condition_run_summary.json",
+      "sha256": "8d82c55200746d9c61383d5766b17b48d3cbe7d1729823ca5112950f9fb607b5"
+    },
+    {
+      "bytes": 15567,
+      "path": "outputs/paper2_temporal/pallas_replication/conditions/recent_5_calendar_years/correctness_validation.json",
+      "sha256": "4e6be5bd81dcdd6217b4376816298f4f283a28841adb0c69d5a7eea412e16bc0"
+    },
+    {
+      "bytes": 517658,
+      "path": "outputs/paper2_temporal/pallas_replication/conditions/recent_5_calendar_years/empirical_function_hash_manifest.csv",
+      "sha256": "5b60a3f47ef32e3529b5956da280e0c639f6248c4775bcd0dacb09463079bfa4"
+    },
+    {
+      "bytes": 1164562,
+      "path": "outputs/paper2_temporal/pallas_replication/conditions/recent_5_calendar_years/extracted_model_summary.csv",
+      "sha256": "818cb9d6ddea50fb4d45cc065cc888da20eaff3f8205a108a0d442c55ad42d54"
+    },
+    {
+      "bytes": 809,
+      "path": "outputs/paper2_temporal/pallas_replication/conditions/recent_5_calendar_years/extraction_semantics.json",
+      "sha256": "ae41dee10d8870ac129d8f02cd83ea2dac68f26549fde0bf18f72d19af72799d"
+    },
+    {
+      "bytes": 2499,
+      "path": "outputs/paper2_temporal/pallas_replication/conditions/recent_5_calendar_years/feature_family_summary.csv",
+      "sha256": "8388e40762d0602216e94454cf37f982f36fe1f58c1b71819867c2bdeedcebfb"
+    },
+    {
+      "bytes": 18760,
+      "path": "outputs/paper2_temporal/pallas_replication/conditions/recent_5_calendar_years/feature_use_function_weighted.csv",
+      "sha256": "f986b98f6212bf511cfedeef789af12c1dc8106e01ad0c48304d6abd591f3b0e"
+    },
+    {
+      "bytes": 364,
+      "path": "outputs/paper2_temporal/pallas_replication/conditions/recent_5_calendar_years/feature_use_summary.json",
+      "sha256": "341d625c4c9568ae9a8bb2724a0ce8d99a0ca68b62b843abe3f78df111609e37"
+    },
+    {
+      "bytes": 16655,
+      "path": "outputs/paper2_temporal/pallas_replication/conditions/recent_5_calendar_years/feature_use_tree_weighted.csv",
+      "sha256": "9ea432ecf4692bd8d8a3b6ab8375a7e093563d978c9ef961af01456f0fcf1cd5"
+    },
+    {
+      "bytes": 210923,
+      "path": "outputs/paper2_temporal/pallas_replication/conditions/recent_5_calendar_years/features_test.csv",
+      "sha256": "6ce4544899e0244c6390d6fa2458b78a59a3e0868eda3290df79a0f1f1893c33"
+    },
+    {
+      "bytes": 732632,
+      "path": "outputs/paper2_temporal/pallas_replication/conditions/recent_5_calendar_years/features_train.csv",
+      "sha256": "938dc64a1d2bacbe3b8f2f7ee518f634dc7f02f394d37022a32cc4ffcd02d5cb"
+    },
+    {
+      "bytes": 210066,
+      "path": "outputs/paper2_temporal/pallas_replication/conditions/recent_5_calendar_years/features_validation.csv",
+      "sha256": "922992935d3417ca6287afb2646353d274cdbf1b8c2dff4f5fab2788d759a29b"
+    },
+    {
+      "bytes": 243475,
+      "path": "outputs/paper2_temporal/pallas_replication/conditions/recent_5_calendar_years/functional_equivalence_groups.csv",
+      "sha256": "1facdd2051f34850c60d2949669f6da2c6b93e5f345811f0b4cd9e62f63d05c4"
+    },
+    {
+      "bytes": 567,
+      "path": "outputs/paper2_temporal/pallas_replication/conditions/recent_5_calendar_years/praxis_vote_performance.csv",
+      "sha256": "4620433731b6b2bd4ef3bac22b7315d85181d2223f5c3aaa24b29ca94bdd717e"
+    },
+    {
+      "bytes": 173214,
+      "path": "outputs/paper2_temporal/pallas_replication/conditions/recent_5_calendar_years/prediction_matrices.npz",
+      "sha256": "0d531ff97579cba84f15a8ed13805fce08bec8cc209f48d060a7229f5744dbd8"
+    },
+    {
+      "bytes": 902,
+      "path": "outputs/paper2_temporal/pallas_replication/conditions/recent_5_calendar_years/runtime_and_memory.json",
+      "sha256": "133bccff991af1dbb1d1c3822e4085ab8f99215760ed4bbb0ec2e3cffa8b9487"
+    },
+    {
+      "bytes": 40974,
+      "path": "outputs/paper2_temporal/pallas_replication/conditions/recent_5_calendar_years/test_point_instability_function_weighted.csv",
+      "sha256": "447c5122d7d205e54ebcea37a3a88fac94f1e050f91fc517f3d3abb7f382fa4a"
+    },
+    {
+      "bytes": 39206,
+      "path": "outputs/paper2_temporal/pallas_replication/conditions/recent_5_calendar_years/test_point_instability_tree_weighted.csv",
+      "sha256": "154cf3355e62bf2e2c5ccbeed15af4a62b36312c00c4cefe5a4ae17344606c72"
+    },
+    {
+      "bytes": 30600,
+      "path": "outputs/paper2_temporal/pallas_replication/conditions/recent_5_calendar_years/training_dates_and_labels.csv",
+      "sha256": "2de1b60c61918fa1b6328c570cb6702f5ca7ab72ece9843b664ff41364e674eb"
+    }
+  ],
+  "condition": "recent_5_calendar_years",
+  "schema_version": 1,
+  "status": "verified"
+}

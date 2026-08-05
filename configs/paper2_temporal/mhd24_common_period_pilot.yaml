@@ -1,0 +1,81 @@
+schema_version: 1
+
+pilot:
+  name: mhd24-common-period-temporal-persistence
+  station_id: MHD
+  intake_height_m: 24.0
+  random_seed: 42
+  input_prepared_daily: ../../data/processed/paper2_temporal/mhd_24m_prepared_daily.csv
+  input_prepared_daily_sha256: e912985fe3084d2fd4f1777a847a4021b664a1370ec9807761225c1f59f160fe
+  output_dir: ../../outputs/paper2_temporal
+  log_dir: ../../logs/paper2_temporal
+
+common_period:
+  validation_valid_supervised_dates: 365
+  test_valid_supervised_dates: 365
+  purge_gap_days: 30
+  selection_rule: final_valid_supervised_dates_without_model_or_instability_results
+
+training_histories:
+  minimum_training_samples: 300
+  conditions:
+    - id: recent_3_calendar_years
+      label: Most recent 3 calendar years
+      calendar_years: 3
+    - id: recent_5_calendar_years
+      label: Most recent 5 calendar years
+      calendar_years: 5
+    - id: recent_8_calendar_years
+      label: Most recent 8 calendar years
+      calendar_years: 8
+    - id: all_available_history
+      label: All available historical data
+      calendar_years: null
+
+features:
+  lags: [0, 1, 2, 6, 13, 29]
+  change_lags: [1, 3, 7, 14]
+  rolling_windows: [3, 7, 14, 30]
+  slope_windows: [7, 30]
+  include_calendar: true
+  include_quality: true
+
+target:
+  method: zero
+  positive_rule: next_day_co2_change_strictly_greater_than_zero
+
+binarization:
+  method: training_quantiles
+  quantiles: [0.2, 0.4, 0.6, 0.8]
+  fit_scope: independently_within_each_training_history
+  remove_constant_on_training: true
+  remove_exact_duplicate_on_training: true
+
+baselines:
+  models:
+    - majority_class
+    - direction_persistence
+    - logistic_regression
+    - greedy_cart
+  logistic_max_iter: 2000
+  cart_max_depth: 3
+
+praxis:
+  distribution: tree-praxis
+  version: 0.0.30
+  maximum_depth: 3
+  lambda_reg: 0.01
+  epsilon: 0.03
+  lookahead_k: 1
+  key_mode: hash
+  maximum_extraction: 10000
+  selection_mode: distributed_indices
+  path_check_mode: formal_full_first_middle_last
+
+analysis:
+  primary_weighting: equal_empirical_prediction_function
+  functional_equivalence_domain: combined_common_validation_and_test_predictions
+  instability_threshold: 0.50
+  instability_comparison: strictly_greater_than
+  top_unstable_fraction: 0.10
+  feature_use_substantial_change_percentage_points: 20.0

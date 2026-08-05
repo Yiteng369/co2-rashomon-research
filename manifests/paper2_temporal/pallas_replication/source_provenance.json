@@ -1,0 +1,11 @@
+{
+  "artifact_role": "checksum_locked_new_pallas_source_copy",
+  "bytes": 3751658,
+  "paper1_original_status": "not present in this checkout and therefore not verified",
+  "path": "work/paper2_temporal/pallas_replication/source/co2_pal_surface-insitu_30_allvalid.nc",
+  "schema_version": 1,
+  "scientific_collection": "https://meta.icos-cp.eu/collections/HmJ5ecEGbPVRAlg9L0-p8raL",
+  "scientific_source_object_url": "https://meta.icos-cp.eu/objects/nSJuOm-W-aIt79zzQc0MfzkA",
+  "scientific_source_pid": "11676/nSJuOm-W-aIt79zzQc0MfzkA",
+  "sha256": "9d226e3a6f96f9a22defdcf341cd0c7f3900fbd2bb90369daaf92bc0a35cd9b8"
+}

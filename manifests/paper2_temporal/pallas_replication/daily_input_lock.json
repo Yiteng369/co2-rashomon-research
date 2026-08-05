@@ -1,0 +1,15 @@
+{
+  "fixed_height_m": 12.0,
+  "prepared_daily_path": "/Users/yitengzhang/Documents/GitHub/co2-rashomon-research/work/paper2_temporal/pallas_replication/data/prepared_daily.csv",
+  "prepared_daily_rows": 10144,
+  "prepared_daily_sha256": "e8216a0de9ee8dad33758659992b166d09b3462774277243b4f0b14dd2cb1042",
+  "retained_daily_path": "/Users/yitengzhang/Documents/GitHub/co2-rashomon-research/work/paper2_temporal/pallas_replication/data/retained_daily.csv",
+  "retained_daily_sha256": "6a82f7da7f4effbadb3720162fabba926569d40ef0a978421e4b8a740d32b72a",
+  "schema_version": 1,
+  "source_audit_path": "/Users/yitengzhang/Documents/GitHub/co2-rashomon-research/outputs/paper2_temporal/pallas_replication/daily_source_audit.json",
+  "source_audit_sha256": "73fdd9018787aa6607a96610f434ea9b9f2f7518669622a108f3cad44d3d75f3",
+  "source_path": "/Users/yitengzhang/Documents/GitHub/co2-rashomon-research/work/paper2_temporal/pallas_replication/source/co2_pal_surface-insitu_30_allvalid.nc",
+  "source_pid": "11676/nSJuOm-W-aIt79zzQc0MfzkA",
+  "source_sha256": "9d226e3a6f96f9a22defdcf341cd0c7f3900fbd2bb90369daaf92bc0a35cd9b8",
+  "station_code": "PAL"
+}
