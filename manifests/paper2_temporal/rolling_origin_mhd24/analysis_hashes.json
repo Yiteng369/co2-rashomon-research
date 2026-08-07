@@ -1,0 +1,73 @@
+{
+  "artifact_count": 13,
+  "artifacts": [
+    {
+      "bytes": 4521,
+      "path": "outputs/paper2_temporal/rolling_origin_mhd24/convergence/trigger_decisions.json",
+      "sha256": "fd0c0d34324646e771c05a2863833fe6b5616af0d20f21928657c7452bd9c3b6"
+    },
+    {
+      "bytes": 271517,
+      "path": "outputs/paper2_temporal/rolling_origin_mhd24/date_level_instability_by_origin.csv",
+      "sha256": "32efcd499d63e8b8bf6ad7b8e7fcc4a8a66720cdfbf7114005b2a75f85ddd747"
+    },
+    {
+      "bytes": 2845,
+      "path": "outputs/paper2_temporal/rolling_origin_mhd24/focused_audit/trigger_decisions.json",
+      "sha256": "0385e847973ca57b7e357f2a38675ab6b31fda9712327e820949afb216cca9a0"
+    },
+    {
+      "bytes": 3533,
+      "path": "outputs/paper2_temporal/rolling_origin_mhd24/origin_bootstrap_intervals.csv",
+      "sha256": "da898a9ee8857970364654c7070db402e0b9943f5ca5e45a045d6cc7f76f38c9"
+    },
+    {
+      "bytes": 4498,
+      "path": "outputs/paper2_temporal/rolling_origin_mhd24/origin_bootstrap_metadata.json",
+      "sha256": "bac6de5fe79fbfd5222565859965e9ce2cde0abdf7b373fa657795b7292f1652"
+    },
+    {
+      "bytes": 2894,
+      "path": "outputs/paper2_temporal/rolling_origin_mhd24/origin_level_summary.csv",
+      "sha256": "25c990354d918001c5d8f6ebeb7263ad2ac890218c6d2484baff2466287a85a2"
+    },
+    {
+      "bytes": 7814,
+      "path": "outputs/paper2_temporal/rolling_origin_mhd24/origin_level_summary.json",
+      "sha256": "1943c7b88d5704962770e7139d4ba4058eab998be512f0c9f2bfd3a676ab9c37"
+    },
+    {
+      "bytes": 2253,
+      "path": "outputs/paper2_temporal/rolling_origin_mhd24/origin_trend_analysis.csv",
+      "sha256": "dbab1875f3c5ab06c32ceca3e568e01118336edafc04cc49c514ce2e9c780003"
+    },
+    {
+      "bytes": 8273,
+      "path": "outputs/paper2_temporal/rolling_origin_mhd24/origin_trend_analysis.json",
+      "sha256": "dc50bbea07eb9499a59ae2bbdb1dc92986eb77849dd32cc37da4ffbddb8aeb3a"
+    },
+    {
+      "bytes": 8244,
+      "path": "outputs/paper2_temporal/rolling_origin_mhd24/overlapping_episode_comparison.csv",
+      "sha256": "de57143031cecda4f312cb549422cefc8294cfcbe46aa69b267ffe309c4f826e"
+    },
+    {
+      "bytes": 4830,
+      "path": "outputs/paper2_temporal/rolling_origin_mhd24/overlapping_origin_comparison.csv",
+      "sha256": "2db872aa845dd8690d6c4dc1c935f63078fe60207fd28f9e4bf280e39fffbfd2"
+    },
+    {
+      "bytes": 17088,
+      "path": "outputs/paper2_temporal/rolling_origin_mhd24/overlapping_origin_comparison.json",
+      "sha256": "4a0a72686fd18e04c29783f63c7321099ab7e65db31aee9888b63ea0ae9728b2"
+    },
+    {
+      "bytes": 84458,
+      "path": "outputs/paper2_temporal/rolling_origin_mhd24/unstable_episodes_by_origin.csv",
+      "sha256": "fbfedb5148cda3fe71d1555d4a8c1f37d9c2ae12af21bba222a0cfe61e7cc0e0"
+    }
+  ],
+  "hash_algorithm": "SHA-256",
+  "intentional_omission": "analysis_hashes.json cannot hash itself",
+  "schema_version": 1
+}

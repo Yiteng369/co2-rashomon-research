@@ -1,0 +1,228 @@
+schema_version: 1
+
+pilot:
+  name: pal12-yearly-rolling-origin-replication
+  station_id: PAL
+  station_name: Pallas
+  intake_height_m: 12.0
+  random_seed: 42
+  input_prepared_daily: ../../../../work/paper2_temporal/pallas_replication/data/prepared_daily.csv
+  input_prepared_daily_sha256: e8216a0de9ee8dad33758659992b166d09b3462774277243b4f0b14dd2cb1042
+  daily_input_lock: ../../../../manifests/paper2_temporal/pallas_replication/daily_input_lock.json
+  daily_input_lock_sha256: 5519beea3e347e224eb88c7cd2369a103fdb98d47bee52f674c47b3e46b0674d
+  source_audit: ../../../../outputs/paper2_temporal/pallas_replication/daily_source_audit.json
+  source_audit_sha256: 73fdd9018787aa6607a96610f434ea9b9f2f7518669622a108f3cad44d3d75f3
+  preservation_audit: ../../../../outputs/paper2_temporal/rolling_origin_pal12/preservation_audit.json
+  initial_preservation_audit_sha256: a1c44d75acd3619dfc7101310f1840073a8f1ece785cf18e41915cbd004c3634
+  required_initial_preservation_audit_stage: before_pal_rolling_origin_replication
+  output_dir: ../../../../outputs/paper2_temporal/rolling_origin_pal12
+  result_dir: ../../../../results/paper2_temporal/rolling_origin_pal12
+  work_dir: ../../../../work/paper2_temporal/rolling_origin_pal12
+  log_dir: ../../../../logs/paper2_temporal/rolling_origin_pal12
+  manifest_dir: ../../../../manifests/paper2_temporal/rolling_origin_pal12
+
+source_rules:
+  source_identifier: co2_pal_surface-insitu_30_allvalid
+  source_pid: 11676/nSJuOm-W-aIt79zzQc0MfzkA
+  source_sha256: 9d226e3a6f96f9a22defdcf341cd0c7f3900fbd2bb90369daaf92bc0a35cd9b8
+  collection: ObsPack Europe 2026.2
+  calibration_scale: WMO CO2 X2019
+  measurement_height_m: 12.0
+  fixed_measurement_height: true
+  height_stitching: false
+  provider_quality_rule: accepted_R_U_O
+  accepted_provider_flags: [R, U, O]
+  strict_qc_sensitivity_run: false
+  minimum_valid_hourly_observations: 18
+  minimum_valid_hours: 18
+  daily_aggregation: UTC_arithmetic_mean
+  input_units: mol_mol-1
+  modeling_units: ppm
+  interpolation: none
+  smoothing: none
+  detrending: none
+  fill_missing_calendar_dates: false
+  cross_calendar_gap_features: false
+
+origin_schedule:
+  direction: backward_from_last_valid_supervised_date
+  nominal_evaluation_end_anchor: last_valid_supervised_date
+  step_calendar_years: 1
+  validation_target_valid_supervised_dates: 365
+  test_target_valid_supervised_dates: 365
+  purge_gap_days: 30
+  purge_comparison: strictly_greater_than
+  candidate_termination_rule: stop_before_first_prior_anchor_without_complete_validation_and_test_blocks
+  output_order: evaluation_time_ascending
+  selection_basis: calendar_dates_and_requested_sample_counts_only
+  performance_or_instability_used_for_origin_selection: false
+
+readiness:
+  minimum_training_samples: 500
+  minimum_validation_samples: 250
+  minimum_test_samples: 250
+  require_both_classes_in_each_partition: true
+  require_gap_safe_features: true
+  require_exact_date_label_alignment: true
+  require_unique_dates: true
+  require_disjoint_partitions: true
+
+features:
+  lags: [0, 1, 2, 6, 13, 29]
+  change_lags: [1, 3, 7, 14]
+  rolling_windows: [3, 7, 14, 30]
+  slope_windows: [7, 30]
+  include_calendar: true
+  include_quality: true
+  expected_original_feature_count: 45
+  expected_original_feature_order_sha256: 5b45dc65e5edce2990d1b196aa04c175e82f06713d5bcb8584bde70f6252866c
+
+target:
+  method: zero
+  positive_rule: next_day_co2_change_strictly_greater_than_zero
+
+binarization:
+  method: training_quantiles
+  quantiles: [0.2, 0.4, 0.6, 0.8]
+  fit_scope: independently_within_each_ready_origin_training_partition
+  remove_constant_on_training: true
+  remove_exact_duplicate_on_training: true
+
+baselines:
+  models: [majority_class, direction_persistence, logistic_regression, greedy_cart]
+  logistic_max_iter: 2000
+  cart_max_depth: 3
+  evaluation_partition: test
+
+praxis:
+  distribution: tree-praxis
+  version: 0.0.30
+  maximum_depth: 3
+  lambda_reg: 0.01
+  epsilon: 0.03
+  seed: 42
+  lookahead_k: 1
+  key_mode: hash
+  maximum_extraction: 10000
+  selection_mode: distributed_indices
+  execution_in_preparation_stage: false
+
+accepted_primary_cross_check:
+  origin_id: origin_20260407
+  training_samples: 4440
+  training_end: "2023-10-04"
+  training_date_sha256: 8924c93406468df0e286f51f5741bd74357e2671a33c85003389856de5ca89d9
+  training_label_sha256: 13bc82d0c6014b7d9bde3f0017f4b9ff628ea96bf5db8116699130868c87a2a9
+  validation_start: "2023-11-04"
+  validation_end: "2025-03-08"
+  validation_date_sha256: f6b3461120938f6a467325bc630f6345ff6a880cff83abcda7b41608f2911b2b
+  validation_label_sha256: 83f27317b1850dd26f1ed7f1f6c9bcbc5643b770643425601c56448797fbbbb6
+  test_start: "2025-04-08"
+  test_end: "2026-04-07"
+  test_date_sha256: fcab17e358af1ead471bf81650a481cb9b33bf24a61b9a46f7e6bae4c3f7c1f3
+  test_label_sha256: 726e682da67b6a3fe516a8c346cf18aaf1e6f0ba07338f71c8b49bd858e45923
+  train_validation_purge_calendar_days: 31
+  validation_test_purge_calendar_days: 31
+
+expected_schedule:
+  candidate_count: 23
+  ready_count: 19
+  excluded_count: 4
+  first_ready_origin_id: origin_20080407
+  last_ready_origin_id: origin_20260407
+  excluded_training_samples:
+    origin_20040407: 69
+    origin_20050407: 182
+    origin_20060407: 240
+    origin_20070407: 453
+  termination_nominal_evaluation_end: "2003-04-07"
+  termination_available_validation_dates: 318
+  termination_available_test_dates: 365
+
+analysis:
+  causal_interpretation_allowed: false
+  instability_threshold: 0.50
+  instability_comparison: strictly_greater_than
+  moving_block_bootstrap:
+    block_definition: calendar_interval_from_sampled_start_through_start_plus_29_days
+    block_length_calendar_days: 30
+    replicates: 2000
+    resampling_scope: within_one_origin_only
+  origin_trend_bootstrap:
+    method: paired_origin_resampling
+    replicates: 2000
+  adjacent_threshold_normalized_change:
+    numerator: absolute_threshold_difference
+    denominator: population_standard_deviation_of_source_continuous_feature_on_common_training_rows
+    standard_deviation_ddof: 0
+    zero_difference_and_zero_sd: 0
+    nonzero_difference_and_zero_sd: null
+  convergence_audit:
+    formal_eligible_count_strictly_greater_than: 10000
+    mean_u_difference_strictly_greater_than: 0.08
+    complete_formal_eligible_sets_adequately_converged: true
+    deterministic_distributed_extraction_sizes: [2500, 5000, 7500, 10000]
+    subset_comparison_extraction_sizes: [7500, 10000]
+    subset_adequacy_rule: all_seven_accepted_metrics_pass
+    failed_subset_adequacy_status: extraction_sensitive_not_adequately_converged
+    failed_subset_adequacy_primary_decision_eligible: false
+    failed_subset_adequacy_requires_outputs_retained_and_reported: true
+    failed_subset_adequacy_is_implementation_failure: false
+    minimum_primary_decision_eligible_origins: 3
+    fewer_than_minimum_decision_eligible_origins_status: PAL_REPLICATION_NOT_EVALUABLE
+    correctness_or_execution_failure_status: IMPLEMENTATION_ISSUE_FOUND
+    function_count_factor_definition: symmetric_maximum_divided_by_minimum
+    function_count_factor_strictly_greater_than: 3.0
+    interpretation_limit_scope: origins_with_formal_eligible_count_above_10000
+    interpretation_limit_rule: true_only_if_excluding_a_subset_origin_toggles_any_preliminary_material_flag
+    interpretation_limit_preliminary_flags:
+      - mean_u_range
+      - unstable_proportion_range
+      - empirical_function_count_ratio
+  focused_audit:
+    later_training_addition_fraction_strictly_less_than: 0.10
+    mean_u_difference_strictly_greater_than: 0.08
+    empirical_function_count_symmetric_factor_strictly_greater_than: 3.0
+    formal_eligible_count_symmetric_factor_strictly_greater_than: 3.0
+    eligibility_rule: both_complete_or_adequately_converged
+  decision_rubric:
+    semantics: descriptive_noncausal_multi_metric_classification
+    material_descriptive_flags:
+      mean_u_range_strictly_greater_than: 0.08
+      unstable_proportion_range_strictly_greater_than: 0.10
+      empirical_function_count_maximum_to_minimum_ratio_strictly_greater_than: 3.0
+      median_matched_u_spearman_strictly_less_than: 0.80
+      median_matched_majority_agreement_strictly_less_than: 0.90
+      adjacent_threshold_changed_proportion_strictly_greater_than: 0.25
+      adjacent_episode_preservation_strictly_less_than: 0.50
+    pal_rolling_origin_temporal_variation_replicated:
+      minimum_corroborating_dimensions: 3
+      require_instability_u_dimension: true
+    pal_rolling_origin_temporal_variation_partially_replicated:
+      minimum_corroborating_dimensions: 2
+    pal_rolling_origin_temporal_variation_not_replicated:
+      rule: fewer_than_two_corroborating_dimensions
+    implementation_issue_found:
+      rule: any_correctness_or_required_test_failure
+    pal_replication_not_evaluable:
+      rule: fewer_than_three_completed_ready_origins
+    causal_interpretation_allowed: false
+  overall_evidence:
+    classification_substantial:
+      require_mhd: CONFIRMED
+      require_pal: REPLICATED
+      minimum_qualitative_findings: 4
+      qualitative_finding_count: 6
+    classification_partial:
+      rule: PAL_PARTIAL_OR_PAL_REPLICATED_WITH_FEWER_THAN_4_OF_6_FINDINGS
+    classification_no_replication:
+      rule: PAL_NOT_REPLICATED
+    classification_not_evaluable:
+      rule: missing_invalid_not_evaluable_or_implementation_issue
+    qualitative_rules:
+      mean_u_changes_materially: same_mean_u_range_cutoff_as_material_descriptive_flags
+      unstable_proportion_changes_materially: same_unstable_proportion_range_cutoff_as_material_descriptive_flags
+      empirical_function_count_changes_materially: same_symmetric_function_count_ratio_cutoff_as_material_descriptive_flags
+      matched_instability_ranking_moderate_agreement: both_median_spearman_and_median_majority_agreement_cutoffs_flag
+      thresholds_materially_change: pooled_adjacent_threshold_changed_proportion_strictly_greater_than_0_25
+      no_monotonic_temporal_trend_established: mean_u_unstable_proportion_and_function_count_each_not_every_adjacent_same_direction

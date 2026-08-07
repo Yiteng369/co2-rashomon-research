@@ -1,0 +1,129 @@
+schema_version: 1
+
+pilot:
+  name: mhd24-yearly-rolling-origin
+  station_id: MHD
+  intake_height_m: 24.0
+  random_seed: 42
+  input_prepared_daily: ../../../data/processed/paper2_temporal/mhd_24m_prepared_daily.csv
+  input_prepared_daily_sha256: e912985fe3084d2fd4f1777a847a4021b664a1370ec9807761225c1f59f160fe
+  preservation_audit: ../../../outputs/paper2_temporal/rolling_origin_mhd24/preservation_audit.json
+  output_dir: ../../../outputs/paper2_temporal/rolling_origin_mhd24
+  result_dir: ../../../results/paper2_temporal/rolling_origin_mhd24
+  work_dir: ../../../work/paper2_temporal/rolling_origin_mhd24
+  log_dir: ../../../logs/paper2_temporal/rolling_origin_mhd24
+  manifest_dir: ../../../manifests/paper2_temporal/rolling_origin_mhd24
+
+source_rules:
+  measurement_height_m: 24.0
+  provider_quality_rule: Flag O
+  minimum_valid_hourly_observations: 18
+  minimum_valid_hours: 18
+  interpolation: none
+  smoothing: none
+  detrending: none
+  fill_missing_calendar_dates: false
+  cross_calendar_gap_features: false
+
+origin_schedule:
+  direction: backward_from_last_valid_supervised_date
+  nominal_evaluation_end_anchor: last_valid_supervised_date
+  step_calendar_years: 1
+  validation_target_valid_supervised_dates: 365
+  test_target_valid_supervised_dates: 365
+  purge_gap_days: 30
+  purge_comparison: strictly_greater_than
+  candidate_termination_rule: stop_before_first_prior_anchor_without_complete_validation_and_test_blocks
+  output_order: evaluation_time_ascending
+  selection_basis: calendar_dates_and_requested_sample_counts_only
+  performance_or_instability_used_for_origin_selection: false
+
+readiness:
+  minimum_training_samples: 500
+  minimum_validation_samples: 250
+  minimum_test_samples: 250
+  require_both_classes_in_each_partition: true
+  require_gap_safe_features: true
+  require_exact_date_label_alignment: true
+  require_unique_dates: true
+  require_disjoint_partitions: true
+
+features:
+  lags: [0, 1, 2, 6, 13, 29]
+  change_lags: [1, 3, 7, 14]
+  rolling_windows: [3, 7, 14, 30]
+  slope_windows: [7, 30]
+  include_calendar: true
+  include_quality: true
+  expected_original_feature_count: 45
+
+target:
+  method: zero
+  positive_rule: next_day_co2_change_strictly_greater_than_zero
+
+binarization:
+  method: training_quantiles
+  quantiles: [0.2, 0.4, 0.6, 0.8]
+  fit_scope: independently_within_each_ready_origin_training_partition
+  remove_constant_on_training: true
+  remove_exact_duplicate_on_training: true
+
+baselines:
+  models: [majority_class, direction_persistence, logistic_regression, greedy_cart]
+  logistic_max_iter: 2000
+  cart_max_depth: 3
+  evaluation_partition: test
+
+praxis:
+  distribution: tree-praxis
+  version: 0.0.30
+  maximum_depth: 3
+  lambda_reg: 0.01
+  epsilon: 0.03
+  seed: 42
+  lookahead_k: 1
+  key_mode: hash
+  maximum_extraction: 10000
+  selection_mode: distributed_indices
+  execution_in_preparation_stage: false
+
+analysis:
+  causal_interpretation_allowed: false
+  instability_threshold: 0.50
+  instability_comparison: strictly_greater_than
+  moving_block_bootstrap:
+    block_definition: calendar_interval_from_sampled_start_through_start_plus_29_days
+    block_length_calendar_days: 30
+    replicates: 2000
+    resampling_scope: within_one_origin_only
+  origin_trend_bootstrap:
+    method: paired_origin_resampling
+    replicates: 2000
+  adjacent_threshold_normalized_change:
+    numerator: absolute_threshold_difference
+    denominator: population_standard_deviation_of_source_continuous_feature_on_common_training_rows
+    standard_deviation_ddof: 0
+    zero_difference_and_zero_sd: 0
+    nonzero_difference_and_zero_sd: null
+  decision_rubric:
+    semantics: descriptive_noncausal_multi_metric_classification
+    material_descriptive_flags:
+      mean_u_range_strictly_greater_than: 0.08
+      unstable_proportion_range_strictly_greater_than: 0.10
+      empirical_function_count_maximum_to_minimum_ratio_strictly_greater_than: 3.0
+      median_matched_u_spearman_strictly_less_than: 0.80
+      median_matched_majority_agreement_strictly_less_than: 0.90
+      adjacent_threshold_changed_proportion_strictly_greater_than: 0.25
+      adjacent_episode_preservation_strictly_less_than: 0.50
+    rolling_origin_temporal_variation_confirmed:
+      minimum_corroborating_dimensions: 3
+      require_uncertainty_or_instability_u_dimension: true
+    rolling_origin_temporal_variation_partially_confirmed:
+      minimum_corroborating_dimensions: 2
+    rolling_origin_results_stable:
+      rule: fewer_than_two_corroborating_dimensions_after_uncertainty_review
+    implementation_issue_found:
+      rule: any_correctness_or_required_test_failure
+    rolling_origin_pilot_not_evaluable:
+      rule: fewer_than_three_completed_ready_origins
+    causal_interpretation_allowed: false

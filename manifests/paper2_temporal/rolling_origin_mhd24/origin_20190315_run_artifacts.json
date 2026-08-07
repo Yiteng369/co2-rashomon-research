@@ -1,0 +1,183 @@
+{
+  "aggregate_sha256": "c37e002e6643fb8ee1bce2646cddc002bc851f4a7da7b2d27043a541776b0b65",
+  "artifact_count": 34,
+  "artifacts": [
+    {
+      "bytes": 2308,
+      "path": "logs/paper2_temporal/rolling_origin_mhd24/origin_20190315.log",
+      "sha256": "55bf1a0e300a38cf50a8bc3abe537ba9e9d119da99fbc23495a470e26698a70d"
+    },
+    {
+      "bytes": 1148,
+      "path": "outputs/paper2_temporal/rolling_origin_mhd24/origins/origin_20190315/baseline_results.csv",
+      "sha256": "1497980c438d83d7d46646d8c1b2d44a28fc8302f83b85e90faa92eb98c46094"
+    },
+    {
+      "bytes": 7750,
+      "path": "outputs/paper2_temporal/rolling_origin_mhd24/origins/origin_20190315/baseline_test_predictions.csv",
+      "sha256": "9068095b127104008b8874743d3c08471c81c01388961f8cdec47ed7f7e2cfc8"
+    },
+    {
+      "bytes": 20692,
+      "path": "outputs/paper2_temporal/rolling_origin_mhd24/origins/origin_20190315/binarization_manifest.json",
+      "sha256": "571521dede2919d732c40f4fe2a7aca70128b6393f363d2c5e0741ae28621add"
+    },
+    {
+      "bytes": 10764,
+      "path": "outputs/paper2_temporal/rolling_origin_mhd24/origins/origin_20190315/binary_feature_audit.csv",
+      "sha256": "51b11944849fd28eeb123b00ceb12084876e2d737d488abaa9b31011d998cd11"
+    },
+    {
+      "bytes": 1375,
+      "path": "outputs/paper2_temporal/rolling_origin_mhd24/origins/origin_20190315/binary_feature_audit.json",
+      "sha256": "a6ce0d815bc0065a210b9cd273baf3d24f2ab6b2ca8b6bd13a72bd7e08c162f7"
+    },
+    {
+      "bytes": 88812,
+      "path": "outputs/paper2_temporal/rolling_origin_mhd24/origins/origin_20190315/binary_test.csv",
+      "sha256": "d6a1546b54b05079c16ae796e0500db5946a976fc5d88e027d35b55afd4abd6f"
+    },
+    {
+      "bytes": 206312,
+      "path": "outputs/paper2_temporal/rolling_origin_mhd24/origins/origin_20190315/binary_train.csv",
+      "sha256": "ada64787812d30d694f62f9b11006fb2aecdec252853d163230acc8d2f80cd1d"
+    },
+    {
+      "bytes": 88812,
+      "path": "outputs/paper2_temporal/rolling_origin_mhd24/origins/origin_20190315/binary_validation.csv",
+      "sha256": "b075aa9f3379d348704fb219160cbbb0301b541f26458ce564fda6b700f39782"
+    },
+    {
+      "bytes": 1289,
+      "path": "outputs/paper2_temporal/rolling_origin_mhd24/origins/origin_20190315/boundary_semantics.json",
+      "sha256": "609ea0acbe84160f7019ede52d8cb272f68fb69c34e515b3a5d6f12da778becd"
+    },
+    {
+      "bytes": 1791,
+      "path": "outputs/paper2_temporal/rolling_origin_mhd24/origins/origin_20190315/continuous_feature_definitions.json",
+      "sha256": "418bd248faf871ed805a1cee5892d8cad05c94995e80e3b0ed1c56fb552c52f9"
+    },
+    {
+      "bytes": 15797,
+      "path": "outputs/paper2_temporal/rolling_origin_mhd24/origins/origin_20190315/correctness_validation.json",
+      "sha256": "f3f4853b6991ceeb2f41c4b959e9dec52d4c9d28d15c0f3517624df3fb15ca8a"
+    },
+    {
+      "bytes": 46311,
+      "path": "outputs/paper2_temporal/rolling_origin_mhd24/origins/origin_20190315/date_level_instability.csv",
+      "sha256": "a994ca109b267267878c8fc42faeee403de83d3d028bc4f3cfaa8523827d0002"
+    },
+    {
+      "bytes": 497793,
+      "path": "outputs/paper2_temporal/rolling_origin_mhd24/origins/origin_20190315/empirical_function_hash_manifest.csv",
+      "sha256": "d1ef11a270987e3b7ab21508eec52b7b85503e93f8a8ffd3038e46939490bd85"
+    },
+    {
+      "bytes": 1251631,
+      "path": "outputs/paper2_temporal/rolling_origin_mhd24/origins/origin_20190315/extracted_model_summary.csv",
+      "sha256": "9063b76746f4b88fa08d1e7754dc1d08eeed8f4fc619d1a2aa588ef9dde8a0fd"
+    },
+    {
+      "bytes": 912,
+      "path": "outputs/paper2_temporal/rolling_origin_mhd24/origins/origin_20190315/extraction_semantics.json",
+      "sha256": "4106c6cac3859a77fa9a4906ca5ca5156dbb9dfb2c298abcd766b1c2a4fdd11f"
+    },
+    {
+      "bytes": 2486,
+      "path": "outputs/paper2_temporal/rolling_origin_mhd24/origins/origin_20190315/feature_family_summary.csv",
+      "sha256": "185bdfddef8188fc79aa62fa0c0c37750978bf93e937bb3887f959c9d38315d3"
+    },
+    {
+      "bytes": 18612,
+      "path": "outputs/paper2_temporal/rolling_origin_mhd24/origins/origin_20190315/feature_use_function_weighted.csv",
+      "sha256": "99d643a2550d24413944b11852ca2a334b76d51ca7589e6cd3759ffe012fd61a"
+    },
+    {
+      "bytes": 362,
+      "path": "outputs/paper2_temporal/rolling_origin_mhd24/origins/origin_20190315/feature_use_summary.json",
+      "sha256": "2a94661109ee8c112ac85fcadd74dc8de99e82a95a04e5d749a65d6c648823f0"
+    },
+    {
+      "bytes": 16781,
+      "path": "outputs/paper2_temporal/rolling_origin_mhd24/origins/origin_20190315/feature_use_tree_weighted.csv",
+      "sha256": "22ae85b2b9f12f797158b04edf680da5120bda686e8123061a63ef29661756f0"
+    },
+    {
+      "bytes": 203709,
+      "path": "outputs/paper2_temporal/rolling_origin_mhd24/origins/origin_20190315/features_test.csv",
+      "sha256": "f4ea75e8fb0f979f8228690706d0ffbcb65e4070042ac89e4c7c8f9b16ca6425"
+    },
+    {
+      "bytes": 484037,
+      "path": "outputs/paper2_temporal/rolling_origin_mhd24/origins/origin_20190315/features_train.csv",
+      "sha256": "b3cecf024c0ef4c2521e6fd5ade8abd510e973387bfe189b5be57e40de1a5233"
+    },
+    {
+      "bytes": 204071,
+      "path": "outputs/paper2_temporal/rolling_origin_mhd24/origins/origin_20190315/features_validation.csv",
+      "sha256": "8c762f664c581125f7b4c26d5ff666c9a0955858b06d9f025aa62b169b5d8f09"
+    },
+    {
+      "bytes": 199835,
+      "path": "outputs/paper2_temporal/rolling_origin_mhd24/origins/origin_20190315/functional_equivalence_groups.csv",
+      "sha256": "f3d847c7c65cc99da0e285832a694abc971d30cfa3f34aac1f7e9ef85142d044"
+    },
+    {
+      "bytes": 756,
+      "path": "outputs/paper2_temporal/rolling_origin_mhd24/origins/origin_20190315/functional_equivalence_summary.json",
+      "sha256": "a81e23b71e0886cebb67d141efa154772641cc26389936ff11ee9f730c42ffe5"
+    },
+    {
+      "bytes": 5402,
+      "path": "outputs/paper2_temporal/rolling_origin_mhd24/origins/origin_20190315/origin_preparation.json",
+      "sha256": "e3d64bcb4b246b0b18fec1df9f19c505fa9d7b9b10f72f849b0721b225af353c"
+    },
+    {
+      "bytes": 29498,
+      "path": "outputs/paper2_temporal/rolling_origin_mhd24/origins/origin_20190315/origin_run_summary.json",
+      "sha256": "9c158e4a768bdb36f4ddeeb14130c7e78287426c50042d26b17fd30c3d031b50"
+    },
+    {
+      "bytes": 569,
+      "path": "outputs/paper2_temporal/rolling_origin_mhd24/origins/origin_20190315/praxis_vote_performance.csv",
+      "sha256": "eade1c295c74ec93b2259b7551106b391ad4b049579e09b1184ced9aa159b5ea"
+    },
+    {
+      "bytes": 291678,
+      "path": "outputs/paper2_temporal/rolling_origin_mhd24/origins/origin_20190315/prediction_matrices.npz",
+      "sha256": "c47edcce92745a78b3070cd4e00456cf870b6167cafd5f29daea52e2ad5bd79b"
+    },
+    {
+      "bytes": 887,
+      "path": "outputs/paper2_temporal/rolling_origin_mhd24/origins/origin_20190315/runtime_and_memory.json",
+      "sha256": "a7314319309fc65e4ca03380fa73e274317b5bd60eac175112ac4694ea7a54ea"
+    },
+    {
+      "bytes": 39616,
+      "path": "outputs/paper2_temporal/rolling_origin_mhd24/origins/origin_20190315/test_point_instability_function_weighted.csv",
+      "sha256": "895f90d98fe6488305065f9e2c17288a916952f0de93ec5fe3932760d5ebe791"
+    },
+    {
+      "bytes": 39433,
+      "path": "outputs/paper2_temporal/rolling_origin_mhd24/origins/origin_20190315/test_point_instability_tree_weighted.csv",
+      "sha256": "e92ef28cb36ec268ccc2cf744ee9b9a5f2feef49099ebbaa1f812e956310ffac"
+    },
+    {
+      "bytes": 37585,
+      "path": "outputs/paper2_temporal/rolling_origin_mhd24/origins/origin_20190315/training_dates_and_labels.csv",
+      "sha256": "485abc22c4de22a5c23b9f49440849291577b70fc43c90be0b0d10ca1c129b8d"
+    },
+    {
+      "bytes": 291678,
+      "path": "results/paper2_temporal/rolling_origin_mhd24/origins/origin_20190315/prediction_matrices.npz",
+      "sha256": "c47edcce92745a78b3070cd4e00456cf870b6167cafd5f29daea52e2ad5bd79b"
+    }
+  ],
+  "intentional_omission": {
+    "path": "manifests/paper2_temporal/rolling_origin_mhd24/origin_20190315_run_artifacts.json",
+    "reason": "a run artifact manifest cannot embed a stable checksum for itself"
+  },
+  "origin_id": "origin_20190315",
+  "schema_version": 1,
+  "status": "verified"
+}

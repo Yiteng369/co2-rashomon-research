@@ -1,0 +1,19 @@
+{
+  "aggregate_sha256_identical": true,
+  "manifest_bytes_identical": true,
+  "praxis_executed": false,
+  "preparation_runs_completed": 2,
+  "prepare_summary_sha256_identical": true,
+  "run_1": {
+    "preparation_aggregate_sha256": "f008a932448e403cbc03ce72a99d611554bb2380c877baa8de405c15930b9443",
+    "preparation_hash_manifest_sha256": "7605efc54de2a8c4067c5537fe9721cc36284e354e69a61f7623077da233d6c9",
+    "prepare_summary_sha256": "c63a4a2eb56e254247b93ee09576c7b063117aa4c348598e9c796e81030a0c98"
+  },
+  "run_2": {
+    "preparation_aggregate_sha256": "f008a932448e403cbc03ce72a99d611554bb2380c877baa8de405c15930b9443",
+    "preparation_hash_manifest_sha256": "7605efc54de2a8c4067c5537fe9721cc36284e354e69a61f7623077da233d6c9",
+    "prepare_summary_sha256": "c63a4a2eb56e254247b93ee09576c7b063117aa4c348598e9c796e81030a0c98"
+  },
+  "schema_version": 1,
+  "status": "DETERMINISTIC"
+}
