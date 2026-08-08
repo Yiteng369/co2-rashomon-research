@@ -16,10 +16,10 @@ ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "results" / "robustness_revision_pal"
 PAL_ARTIFACT = ROOT / "outputs" / "pallas" / "praxis_epsilon003"
 
-PROTOCOL = OUTPUT / "robustness_revision_protocol_pal_v1.yaml"
-PROTOCOL_SHA = OUTPUT / "robustness_revision_protocol_pal_v1.sha256"
-MEMBERSHIP = OUTPUT / "validation_competence_membership_freeze_pal_v1.yaml"
-MEMBERSHIP_SHA = OUTPUT / "validation_competence_membership_freeze_pal_v1.sha256"
+PROTOCOL = OUTPUT / "robustness_revision_protocol_pal_v2.yaml"
+PROTOCOL_SHA = OUTPUT / "robustness_revision_protocol_pal_v2.sha256"
+MEMBERSHIP = OUTPUT / "validation_competence_membership_freeze_pal_v2.yaml"
+MEMBERSHIP_SHA = OUTPUT / "validation_competence_membership_freeze_pal_v2.sha256"
 MODEL_SELECTION = OUTPUT / "pal_model_selection_freeze.json"
 MODEL_SELECTION_SHA = OUTPUT / "pal_model_selection_freeze.sha256"
 PRELABEL_MANIFEST = OUTPUT / "prelabel_prediction_manifest_pal.json"
@@ -181,7 +181,7 @@ def _vote_summary(vote: metric_helpers.VoteStatistics) -> dict[str, float]:
 def test_pal_protocol_is_hashed_pretest_and_locks_the_completed_methodology() -> None:
     protocol = _protocol()
     assert protocol["status"] == "frozen_pretest"
-    assert protocol["schema_version"] == "robustness-revision-pal-v1"
+    assert protocol["schema_version"] == "robustness-revision-pal-v2"
     assert protocol["scope"]["series"] == "PAL 12 m primary"
     assert protocol["mhd_prior"]["classification"] == "B. QUALIFIED SUPPORT"
     assert protocol["mhd_prior"]["recalculation_authorized"] is False
@@ -201,6 +201,25 @@ def test_pal_protocol_is_hashed_pretest_and_locks_the_completed_methodology() ->
     assert protocol["bootstrap"]["replicates"] == 2_000
     assert protocol["bootstrap"]["seed"] == 42
     assert protocol["classification_rules"]["material_ba"] == 0.020
+    lineage = protocol["recovery_lineage"]
+    assert lineage["status"] == "aborted_pretest_validation_serialization_guard"
+    assert lineage["stage_a_model_selection_persisted"] is True
+    assert lineage[
+        "praxis_validation_computations_executed_but_not_persisted"
+    ] is True
+    assert lineage["membership_freeze_created"] is False
+    assert lineage["test_predictions_accessed"] is False
+    assert lineage["test_labels_accessed"] is False
+    abort_note = ROOT / lineage["tracked_abort_note"]["path"]
+    assert abort_note.is_file()
+    assert _sha256(abort_note) == lineage["tracked_abort_note"]["sha256"]
+    aborted_root = ROOT / lineage["path"]
+    for name, expected in lineage["full_file_sha256"].items():
+        assert _sha256(aborted_root / name) == expected
+    assert lineage["v2_methodology_change"] == "none; serialization representation only"
+    assert lineage["v2_selection_policy"] == (
+        "inherit exact v1 Stage-A selection without refit"
+    )
 
     barrier = protocol["test_access_barrier"]
     assert barrier["protocol_frozen_before_test_prediction"] is True
@@ -303,7 +322,7 @@ def test_validation_membership_and_model_selection_are_immutable_and_pretest() -
     state = _validation_state()
 
     assert membership["status"] == "frozen_validation_only_pretest"
-    assert membership["schema_version"] == "robustness-revision-pal-v1"
+    assert membership["schema_version"] == "robustness-revision-pal-v2"
     assert membership["protocol_sha256"] == _sidecar(PROTOCOL_SHA)
     assert membership["test_predictions_accessed"] is False
     assert membership["test_labels_accessed"] is False
@@ -321,6 +340,10 @@ def test_validation_membership_and_model_selection_are_immutable_and_pretest() -
     assert selection["selection_used_training_and_validation_only"] is True
     assert selection["test_predictors_accessed"] is False
     assert selection["test_labels_accessed"] is False
+    assert selection["recovery_lineage"]["selection_reused_without_refit"] is True
+    assert selection["recovery_lineage"][
+        "validation_results_not_used_to_change_methodology"
+    ] is True
     assert membership["model_selection_sha256"] == selection_sha
 
     assert state.selected_tree_ids == praxis_helpers.PAL_DISTRIBUTED_TREE_IDS
@@ -393,7 +416,7 @@ def test_prelabel_cache_is_hashed_contains_no_labels_and_precedes_label_access()
     manifest = _prelabel_manifest()
     evaluation = _evaluation_manifest()
 
-    assert manifest["schema_version"] == "robustness-revision-pal-v1"
+    assert manifest["schema_version"] == "robustness-revision-pal-v2"
     assert manifest["protocol_sha256"] == _sidecar(PROTOCOL_SHA)
     assert manifest["membership_freeze_sha256"] == _sidecar(MEMBERSHIP_SHA)
     assert manifest["test_labels_loaded_before_manifest"] is False
@@ -767,7 +790,7 @@ def test_paired_bootstrap_has_six_fixed_pairs_one_plan_and_exact_accounting() ->
 def test_evaluation_manifest_freezes_every_scientific_report_input() -> None:
     manifest = _evaluation_manifest()
     assert manifest["status"] == "evaluation_complete_before_report"
-    assert manifest["schema_version"] == "robustness-revision-pal-v1"
+    assert manifest["schema_version"] == "robustness-revision-pal-v2"
     assert manifest["protocol_sha256"] == _sidecar(PROTOCOL_SHA)
     assert manifest["membership_freeze_sha256"] == _sidecar(MEMBERSHIP_SHA)
     paths = {row["path"] for row in manifest["artifacts"]}

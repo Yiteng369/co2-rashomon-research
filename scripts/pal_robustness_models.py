@@ -49,7 +49,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_ARTIFACT_ROOT = ROOT / "outputs" / "pallas" / "praxis_epsilon003"
 PAL_SERIES_ID = "pal_12m"
 SCHEMA_VERSION = "pal-model-adequacy-stage-a-v1"
-PAL_PROTOCOL_SCHEMA = "robustness-revision-pal-v1"
+PAL_PROTOCOL_SCHEMA = "robustness-revision-pal-v2"
 
 # These are aliases to the completed MHD implementation, not copied variants.
 RANDOM_SEED = frozen_models.RANDOM_SEED

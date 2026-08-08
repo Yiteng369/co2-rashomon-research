@@ -49,7 +49,7 @@ except ModuleNotFoundError as error:  # Support direct imports from scripts/.
     import robustness_revision_metrics as _metrics  # type: ignore[no-redef]
 
 
-PAL_PROTOCOL_SCHEMA = "robustness-revision-pal-v1"
+PAL_PROTOCOL_SCHEMA = "robustness-revision-pal-v2"
 PAL_FREEZE_SCHEMA = "pal-validation-praxis-freeze-v1"
 PAL_SERIES_ID = "pal_12m"
 
@@ -515,27 +515,16 @@ def _materialise_validation(
     for position, expected in enumerate(historical_records):
         tree_id = expected.praxis_tree_index
         objective, normalized = session._model.get_tree_objective(tree_id)  # noqa: SLF001
-        if int(objective) != expected.objective or not _close(
-            float(normalized), expected.normalized_objective
-        ):
-            raise DataValidationError(
-                f"Restored PAL objective changed for PRAXIS tree {tree_id}."
-            )
         prediction = session._validation_prediction(  # noqa: SLF001
             tree_id, x_validation
         )
         prediction_hash = _base.prediction_sha256(prediction)
-        if prediction_hash != expected.validation_prediction_sha256:
-            raise DataValidationError(
-                f"Restored PAL validation prediction changed for PRAXIS tree {tree_id}."
-            )
         predictions[position] = prediction
         records.append(
-            PALTreeValidationRecord(
-                sample_position=position,
-                praxis_tree_index=tree_id,
-                objective=int(objective),
-                normalized_objective=float(normalized),
+            _verified_tree_validation_record(
+                expected=expected,
+                live_objective=int(objective),
+                live_normalized_objective=float(normalized),
                 validation_prediction_sha256=prediction_hash,
                 validation_metrics=_metrics.binary_classification_metrics(
                     y_validation, prediction
@@ -553,6 +542,45 @@ def _materialise_validation(
         series_id=PAL_SERIES_ID,
     )
     return predictions, tuple(records), groups, competence
+
+
+def _verified_tree_validation_record(
+    *,
+    expected: PALHistoricalValidationRecord,
+    live_objective: int,
+    live_normalized_objective: float,
+    validation_prediction_sha256: str,
+    validation_metrics: _metrics.BinaryMetrics,
+) -> PALTreeValidationRecord:
+    """Bind verified live output to the exact historical CSV representation.
+
+    The upstream normalized objective is mathematically ``objective / n``.
+    Historical CSV serialization can differ from the live binary float by one
+    ULP.  We verify the live value with the predeclared numerical tolerance,
+    then retain the authoritative historical representation so the source-row
+    digest round-trips exactly.
+    """
+
+    if live_objective != expected.objective or not _close(
+        live_normalized_objective, expected.normalized_objective
+    ):
+        raise DataValidationError(
+            f"Restored PAL objective changed for PRAXIS tree "
+            f"{expected.praxis_tree_index}."
+        )
+    if validation_prediction_sha256 != expected.validation_prediction_sha256:
+        raise DataValidationError(
+            f"Restored PAL validation prediction changed for PRAXIS tree "
+            f"{expected.praxis_tree_index}."
+        )
+    return PALTreeValidationRecord(
+        sample_position=expected.sample_position,
+        praxis_tree_index=expected.praxis_tree_index,
+        objective=expected.objective,
+        normalized_objective=expected.normalized_objective,
+        validation_prediction_sha256=expected.validation_prediction_sha256,
+        validation_metrics=validation_metrics,
+    )
 
 
 def freeze_pal_validation_state(

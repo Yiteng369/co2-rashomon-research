@@ -57,22 +57,41 @@ except ModuleNotFoundError as error:  # Support direct execution from scripts/.
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_OUTPUT_ROOT = ROOT / "results" / "robustness_revision_pal"
+ABORTED_V1_ROOT = (
+    ROOT / "results" / "robustness_revision_pal_aborted_v1_2026-08-08"
+)
 PAL_ARTIFACT_ROOT = ROOT / "outputs" / "pallas" / "praxis_epsilon003"
-PROTOCOL_NAME = "robustness_revision_protocol_pal_v1.yaml"
-PROTOCOL_HASH_NAME = "robustness_revision_protocol_pal_v1.sha256"
+PROTOCOL_NAME = "robustness_revision_protocol_pal_v2.yaml"
+PROTOCOL_HASH_NAME = "robustness_revision_protocol_pal_v2.sha256"
 MODEL_SELECTION_NAME = "pal_model_selection_freeze.json"
 MODEL_SELECTION_HASH_NAME = "pal_model_selection_freeze.sha256"
-MEMBERSHIP_NAME = "validation_competence_membership_freeze_pal_v1.yaml"
-MEMBERSHIP_HASH_NAME = "validation_competence_membership_freeze_pal_v1.sha256"
+MEMBERSHIP_NAME = "validation_competence_membership_freeze_pal_v2.yaml"
+MEMBERSHIP_HASH_NAME = "validation_competence_membership_freeze_pal_v2.sha256"
 PRELABEL_MANIFEST_NAME = "prelabel_prediction_manifest_pal.json"
 PRELABEL_MANIFEST_HASH_NAME = "prelabel_prediction_manifest_pal.sha256"
 EVALUATION_MANIFEST_NAME = "evaluation_result_manifest_pal.json"
 EVALUATION_MANIFEST_HASH_NAME = "evaluation_result_manifest_pal.sha256"
 REPORT_NAME = "robustness_revision_pal_report.md"
-SCHEMA_VERSION = "robustness-revision-pal-v1"
+SCHEMA_VERSION = "robustness-revision-pal-v2"
 ATTACHMENT_SHA256 = (
     "f2a4e38a6e8c2d32672099453db3ba01d6838dff6eefe4dfab815cc0a2af0ed5"
 )
+ABORTED_V1_PROTOCOL_SHA256 = (
+    "3e8b671536023ed270f3dbad94b31437edbe50004e5dc2c90cb01e629e8b6a71"
+)
+ABORTED_V1_SELECTION_SHA256 = (
+    "659df81cb54dbaa147f4ad751f6175d7d996561e4898af66a53209aedd79aaee"
+)
+ABORTED_V1_FILE_SHA256 = {
+    "robustness_revision_protocol_pal_v1.yaml": ABORTED_V1_PROTOCOL_SHA256,
+    "robustness_revision_protocol_pal_v1.sha256": (
+        "48ac0cab1588fa85743ebdcf602c607b2a934d3c0d001764dbfa728068d47c5a"
+    ),
+    MODEL_SELECTION_NAME: ABORTED_V1_SELECTION_SHA256,
+    MODEL_SELECTION_HASH_NAME: (
+        "ec2750769f1a6f26edac00a61e08edcdca589362ff99b12759697dc097a7e797"
+    ),
+}
 
 EXPECTED_PRIMARY_FREEZE_SHA256 = (
     "1ec3dce8d574da9d68ceeaf332aac026453781ee3ce89be6e2d940ab875d25ad"
@@ -496,6 +515,89 @@ def _mhd_anchor_rows() -> list[dict[str, str]]:
     return rows
 
 
+def _aborted_v1_lineage() -> dict[str, Any]:
+    note_path = ROOT / "PAL_ROBUSTNESS_ABORTED_V1.md"
+    if not note_path.is_file():
+        raise DataValidationError("The tracked PAL v1 abort note is absent.")
+    protocol_path = ABORTED_V1_ROOT / "robustness_revision_protocol_pal_v1.yaml"
+    protocol_sidecar = (
+        ABORTED_V1_ROOT / "robustness_revision_protocol_pal_v1.sha256"
+    )
+    selection_path = ABORTED_V1_ROOT / MODEL_SELECTION_NAME
+    selection_sidecar = ABORTED_V1_ROOT / MODEL_SELECTION_HASH_NAME
+    expected_files = {
+        protocol_path,
+        protocol_sidecar,
+        selection_path,
+        selection_sidecar,
+    }
+    observed_files = {
+        path for path in ABORTED_V1_ROOT.rglob("*") if path.is_file()
+    }
+    if observed_files != expected_files:
+        raise DataValidationError(
+            "The archived aborted PAL v1 file inventory changed."
+        )
+    for name, expected_sha256 in ABORTED_V1_FILE_SHA256.items():
+        _require_file_hash(
+            ABORTED_V1_ROOT / name,
+            expected_sha256,
+            f"aborted PAL v1 {name}",
+        )
+    if (
+        _read_hash_sidecar(protocol_path, protocol_sidecar)
+        != ABORTED_V1_PROTOCOL_SHA256
+    ):
+        raise DataValidationError("The archived aborted PAL v1 protocol changed.")
+    if (
+        _read_hash_sidecar(selection_path, selection_sidecar)
+        != ABORTED_V1_SELECTION_SHA256
+    ):
+        raise DataValidationError("The archived aborted PAL v1 model selection changed.")
+    forbidden = (
+        "validation_competence_membership_freeze_pal_v1.yaml",
+        "prelabel_prediction_manifest_pal.json",
+        "evaluation_result_manifest_pal.json",
+        "cache/pal_12m_prelabel_predictions.npz",
+    )
+    unexpected = [name for name in forbidden if (ABORTED_V1_ROOT / name).exists()]
+    if unexpected:
+        raise DataValidationError(
+            f"Aborted PAL v1 unexpectedly crossed a later stage: {unexpected}."
+        )
+    return {
+        "status": "aborted_pretest_validation_serialization_guard",
+        "path": relative(ABORTED_V1_ROOT),
+        "head": "6a9b0da7fe7b88e92f25ac49a85d9589a8e2003c",
+        "tracked_abort_note": {
+            "path": relative(note_path),
+            "sha256": sha256_file(note_path),
+        },
+        "protocol": {
+            "path": relative(protocol_path),
+            "sha256": ABORTED_V1_PROTOCOL_SHA256,
+        },
+        "model_selection": {
+            "path": relative(selection_path),
+            "sha256": ABORTED_V1_SELECTION_SHA256,
+        },
+        "full_file_sha256": dict(ABORTED_V1_FILE_SHA256),
+        "failure": (
+            "one-ULP normalized-objective CSV/runtime representation mismatch "
+            "inside the exact historical-record round-trip guard"
+        ),
+        "maximum_absolute_float_difference": 5.551115123125783e-17,
+        "affected_record_count": 3_344,
+        "stage_a_model_selection_persisted": True,
+        "praxis_validation_computations_executed_but_not_persisted": True,
+        "membership_freeze_created": False,
+        "test_predictions_accessed": False,
+        "test_labels_accessed": False,
+        "v2_methodology_change": "none; serialization representation only",
+        "v2_selection_policy": "inherit exact v1 Stage-A selection without refit",
+    }
+
+
 def freeze_protocol(output_root: Path) -> str:
     """Freeze the PAL extension before any new PAL test calculation."""
 
@@ -523,6 +625,7 @@ def freeze_protocol(output_root: Path) -> str:
     primary_hashes = _verify_primary_freeze()
     input_rows = _input_artifact_rows()
     mhd_rows = _mhd_anchor_rows()
+    aborted_v1 = _aborted_v1_lineage()
     protected = _protected_manifests()
     development = pal_models.load_pal_development_data(PAL_ARTIFACT_ROOT)
     test_identity = pal_models.inspect_pal_test_predictor_identity(
@@ -561,6 +664,7 @@ def freeze_protocol(output_root: Path) -> str:
         "schema_version": SCHEMA_VERSION,
         "frozen_at_utc": datetime.now(UTC).isoformat(),
         "request_attachment_sha256": ATTACHMENT_SHA256,
+        "recovery_lineage": aborted_v1,
         "repository": {
             "absolute_path": str(ROOT.resolve()),
             "branch": mhd_runner.git_value("branch", "--show-current"),
@@ -772,13 +876,13 @@ def freeze_protocol(output_root: Path) -> str:
                 "observed_at_utc": "2026-08-08",
                 "raw_pytest": {
                     "tests": len(full_nodes),
-                    "passed": 80,
+                    "passed": 81,
                     "failed": 41,
                     "errors": 2,
                     "skipped": 1,
                 },
                 "availability_and_stage_adjusted": {
-                    "passed": 80,
+                    "passed": 81,
                     "planned_output_failures": 13,
                     "unavailable_artifact_bound": 30,
                     "skipped": 1,
@@ -831,6 +935,8 @@ def verify_protocol(output_root: Path) -> tuple[dict[str, Any], str]:
         raise DataValidationError("PAL primary detailed freeze changed.")
     if _mhd_anchor_rows() != document["mhd_prior"]["anchors"]:
         raise DataValidationError("Protected MHD anchor evidence changed.")
+    if _aborted_v1_lineage() != document.get("recovery_lineage"):
+        raise DataValidationError("The aborted PAL v1 recovery lineage changed.")
     if _protected_manifests() != document["protected_manifests"]:
         raise DataValidationError("A protected MHD or historical PAL artifact changed.")
     if _current_missing_test_paths() != document["test_accounting"][
@@ -1057,9 +1163,22 @@ def develop_and_freeze(output_root: Path) -> str:
         )
 
     data = pal_models.load_pal_development_data(PAL_ARTIFACT_ROOT)
-    selection = pal_models.run_stage_a_selection(data)
+    archived_selection = pal_models.load_frozen_stage_a_selection(
+        ABORTED_V1_ROOT / MODEL_SELECTION_NAME,
+        expected_sha256=ABORTED_V1_SELECTION_SHA256,
+    )
+    pal_models._verify_development_against_freeze(  # noqa: SLF001
+        data, archived_selection
+    )
+    selection = json.loads(json.dumps(archived_selection, allow_nan=False))
     selection["protocol_sha256"] = protocol_sha
     selection["protocol_schema_version"] = protocol["schema_version"]
+    selection["recovery_lineage"] = {
+        "source": relative(ABORTED_V1_ROOT / MODEL_SELECTION_NAME),
+        "source_sha256": ABORTED_V1_SELECTION_SHA256,
+        "selection_reused_without_refit": True,
+        "validation_results_not_used_to_change_methodology": True,
+    }
     selection_sha = pal_models.freeze_stage_a_selection(selection, selection_path)
     mhd_runner._atomic_text(  # noqa: SLF001
         output_root / MODEL_SELECTION_HASH_NAME,
@@ -2656,6 +2775,10 @@ def write_report(
 - PAL model-selection SHA-256: `{selection_sha}`.
 - PAL validation-membership SHA-256: `{membership_sha}`.
 - PAL evaluation-manifest SHA-256: `{evaluation_sha}`.
+- The aborted pretest v1 protocol (`{ABORTED_V1_PROTOCOL_SHA256}`) and its
+  Stage-A selection (`{ABORTED_V1_SELECTION_SHA256}`) remain preserved. V1
+  accessed no PAL test predictions or labels; v2 changes only the one-ULP
+  normalized-objective serialization and inherits the exact v1 model selection.
 - Completed MHD classification remains frozen as **B. QUALIFIED SUPPORT**; no MHD result was recalculated.
 - The PAL test partition was historically exposed. This extension enforces a new software freeze and no new test-label selection, but it is not pristine holdout confirmation.
 

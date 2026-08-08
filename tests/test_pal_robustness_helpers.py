@@ -391,6 +391,42 @@ def test_validation_stages_expose_no_test_inputs() -> None:
         )
 
 
+def test_verified_tree_record_preserves_historical_one_ulp_representation() -> None:
+    historical_normalized = 0.4442319949012109
+    live_normalized = 1_394 / pal.PAL_EXPECTED_TRAIN_ROWS
+    assert live_normalized != historical_normalized
+    assert abs(live_normalized - historical_normalized) < 1e-12
+    expected = pal.PALHistoricalValidationRecord(
+        sample_position=0,
+        praxis_tree_index=0,
+        objective=1_394,
+        normalized_objective=historical_normalized,
+        validation_prediction_sha256="a" * 64,
+    )
+    validation_metrics = pal._metrics.binary_classification_metrics(  # noqa: SLF001
+        np.array([0, 1], dtype=np.uint8),
+        np.array([0, 1], dtype=np.uint8),
+    )
+    record = pal._verified_tree_validation_record(  # noqa: SLF001
+        expected=expected,
+        live_objective=1_394,
+        live_normalized_objective=live_normalized,
+        validation_prediction_sha256="a" * 64,
+        validation_metrics=validation_metrics,
+    )
+    assert record.normalized_objective == historical_normalized
+    reconstructed = pal.PALHistoricalValidationRecord(
+        sample_position=record.sample_position,
+        praxis_tree_index=record.praxis_tree_index,
+        objective=record.objective,
+        normalized_objective=record.normalized_objective,
+        validation_prediction_sha256=record.validation_prediction_sha256,
+    )
+    assert pal._sha256_json((reconstructed,)) == pal._sha256_json(  # noqa: SLF001
+        (expected,)
+    )
+
+
 def test_prediction_requires_verified_capability_before_test_conversion() -> None:
     test_array = _ForbiddenTestArray()
     with pytest.raises(TypeError, match="VerifiedPALRefit"):
